@@ -1,0 +1,408 @@
+body {
+    --scale-factor: 100vh;
+    width: calc(var(--scale-factor / 9 * 16));
+    height: var(--scale-factor);
+    margin: 0;
+
+    background-color: #052B4F;
+    color: white;
+}
+
+#main_container {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    height: 100%;
+}
+
+#not_planets {
+    width: 50%;
+    height: 100%;
+}
+
+#vectorium_markers {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    height: 30%;
+}
+
+#vectorium {
+    width: calc(0.43 * var(--scale-factor));
+    height: 100%;
+}
+
+#aid_events {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    height: 40%;
+}
+
+#aid {
+    width: 30%;
+    height: 100%;
+}
+
+#event_blank {
+    width: 30%;
+    height: 100%;
+}
+
+#event_blank_card {
+    cursor: pointer;
+}
+
+#event {
+    width: 30%;
+    height: 100%;
+}
+
+#ship {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    height: 30%;
+}
+
+#ship_rear {
+    width: 30%;
+    height: 100%;
+}
+
+#ship_middle {
+    width: 30%;
+    height: 100%;
+}
+
+#ship_front {
+    width: 30%;
+    height: 100%;
+}
+
+#vectorium_amount {
+    position: absolute;
+    transform: translateX(calc(0.015 * var(--scale-factor))) translateY(calc(0.01 * var(--scale-factor)));
+    display: flex;
+    flex-direction: column;
+    height: calc(0.21 * var(--scale-factor));
+    width: calc(0.415 * var(--scale-factor));
+    pointer-events: none;
+}
+
+.vectorium_amount_marker {
+    height: calc(0.05 * var(--scale-factor));
+    width: calc(0.05 * var(--scale-factor));
+}
+
+.vectorium_amount_marker_div {
+    display: flex;
+    flex-direction: row;
+    height: 29%;
+}
+
+#engine_level {
+    position: absolute;
+    transform: translateX(calc(0.025 * var(--scale-factor))) translateY(calc(0.01 * var(--scale-factor)));
+    display: flex;
+    flex-direction: column; /* column because the card is rotated by 90 deg */
+    height: 17%;
+    width: 1.7%;
+}
+
+.engine_level_marker {
+    height: 20%;
+}
+
+#defence_amount {
+    position: absolute;
+    transform: translateX(calc(0.137 * var(--scale-factor))) translateY(calc(0.01 * var(--scale-factor)));
+    display: flex;
+    flex-direction: column; /* column because the card is rotated by 90 deg */
+    height: 17%;
+    width: 1.7%;
+}
+
+.defence_amount_marker {
+    height: 20%;
+}
+
+#rocket_amount {
+    position: absolute;
+    transform: translateX(calc(0.66 * var(--scale-factor))) translateY(calc(0.01 * var(--scale-factor)));
+    display: flex;
+    flex-direction: column; /* column because the card is rotated by 90 deg */
+    height: 17%;
+    width: 1.7%;
+}
+
+.rocket_amount_marker {
+    height: 20%;
+}
+
+#cargo_space {
+    position: absolute;
+    transform: translateX(calc(0.427 * var(--scale-factor))) translateY(calc(0.09 * var(--scale-factor))) rotate(265deg);
+    display: flex;
+    flex-direction: column; /* column because the card is rotated by 90 deg */
+    height: 17%;
+    width: 1.7%;
+}
+
+.cargo_space_marker {
+    height: 20%;
+}
+
+#cargo_illegals {
+    position: absolute;
+    transform: translateX(calc(0.19 * var(--scale-factor))) translateY(calc(0.02 * var(--scale-factor))) rotate(180deg);
+    display: flex;
+    flex-direction: column;
+    height: calc(0.15 * var(--scale-factor));
+    width: calc(0.1 * var(--scale-factor));
+}
+
+.cargo_illegals_marker {
+    height: calc(0.05 * var(--scale-factor));
+    width: calc(0.05 * var(--scale-factor));
+}
+
+.cargo_illegals_marker_div {
+    display: flex;
+    flex-direction: row;
+    height: 29%;
+}
+
+#cargo_industrials {
+    position: absolute;
+    transform: translateX(calc(0.29 * var(--scale-factor))) translateY(calc(0.02 * var(--scale-factor))) rotate(180deg);
+    display: flex;
+    flex-direction: column;
+    height: calc(0.15 * var(--scale-factor));
+    width: calc(0.1 * var(--scale-factor));
+}
+
+.cargo_industrials_marker {
+    height: calc(0.05 * var(--scale-factor));
+    width: calc(0.05 * var(--scale-factor));
+}
+
+.cargo_industrials_marker_div {
+    display: flex;
+    flex-direction: row;
+    height: 29%;
+}
+
+#cargo_weapons {
+    position: absolute;
+    transform: translateX(calc(0.38 * var(--scale-factor))) translateY(calc(0.02 * var(--scale-factor))) rotate(180deg);
+    display: flex;
+    flex-direction: column;
+    height: calc(0.15 * var(--scale-factor));
+    width: calc(0.1 * var(--scale-factor));
+}
+
+.cargo_weapons_marker {
+    height: calc(0.05 * var(--scale-factor));
+    width: calc(0.05 * var(--scale-factor));
+}
+
+.cargo_weapons_marker_div {
+    display: flex;
+    flex-direction: row;
+    height: 29%;
+}
+
+#cargo_agriculturals {
+    position: absolute;
+    transform: translateX(calc(0.47 * var(--scale-factor))) translateY(calc(0.03 * var(--scale-factor))) rotate(180deg);
+    display: flex;
+    flex-direction: column;
+    height: calc(0.12 * var(--scale-factor));
+    width: calc(0.08 * var(--scale-factor));
+}
+
+.cargo_agriculturals_marker {
+    height: calc(0.04 * var(--scale-factor));
+    width: calc(0.04 * var(--scale-factor));
+}
+
+.cargo_agriculturals_marker_div {
+    display: flex;
+    flex-direction: row;
+    height: 29%;
+}
+
+#planets {
+    width: 50%;
+    height: 100%;
+}
+
+.planets_row {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    height: 20%;
+    justify-content: space-around;
+}
+
+#planet_on {
+    position: absolute;
+    transform: translateX(calc(0.07 * var(--scale-factor))) translateY(calc(0 * var(--scale-factor)));
+    display: flex;
+    flex-direction: column;
+    height: calc(1 * var(--scale-factor));
+    width: calc(0.6 * var(--scale-factor));
+    pointer-events: none;
+}
+
+.planet_on_marker {
+    height: calc(0.08 * var(--scale-factor));
+    width: calc(0.08 * var(--scale-factor));
+}
+
+.planet_on_marker_div {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    height: calc(0.5 * var(--scale-factor));
+    width:calc(0.92 * var(--scale-factor));
+}
+
+.planet_card {
+    width: calc(0.135 * var(--scale-factor));
+    height: calc(0.189 * var(--scale-factor));
+    align-self: center;
+    cursor: pointer;
+}
+
+.card_size_large_vertical {
+    width: calc(0.230 * var(--scale-factor));
+    height: calc(0.336 * var(--scale-factor));
+}
+
+.card_size_large_horizontal {
+    width: calc(0.230 * var(--scale-factor));
+    height: calc(0.336 * var(--scale-factor));
+    transform: translateX(calc(0.053 * var(--scale-factor))) translateY(calc(-0.053 * var(--scale-factor))) rotate(90deg);
+}
+
+.card_size_medium_vertical {
+    width: calc(0.200 * var(--scale-factor));
+    height: calc(0.294 * var(--scale-factor));
+}
+
+.card_size_medium_horizontal {
+    width: calc(0.200 * var(--scale-factor));
+    height: calc(0.294 * var(--scale-factor));
+    transform: translateX(calc(0.047 * var(--scale-factor))) translateY(calc(-0.047 * var(--scale-factor))) rotate(90deg);
+}
+
+#controls {
+    width: calc(0.19 * var(--scale-factor));
+    height: calc(0.1 * var(--scale-factor));
+    font-family: "Consolas";
+}
+
+#load_selection {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    margin-bottom: calc(0.005 * var(--scale-factor));
+}
+
+#transaction {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    margin-bottom: calc(0.005 * var(--scale-factor));
+}
+
+#next_turn {
+    margin-bottom: calc(0.03 * var(--scale-factor));
+}
+
+#action {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.select_button {
+    width: calc(0.02 * var(--scale-factor));
+    height: calc(0.02 * var(--scale-factor));
+}
+
+.selected_load {
+    width: calc(0.11 * var(--scale-factor));
+    height: calc(0.02 * var(--scale-factor));
+}
+
+.transaction_button {
+    width: calc(0.0825 * var(--scale-factor));
+    height: calc(0.02 * var(--scale-factor));
+}
+
+.next_turn_button {
+    width: calc(0.18 * var(--scale-factor));
+    height: calc(0.02 * var(--scale-factor));
+}
+
+.action_button {
+    width: calc(0.0825 * var(--scale-factor));
+    height: calc(0.02 * var(--scale-factor));
+}
+
+.select_button, .selected_load, .transaction_button, .next_turn_button, .action_button {
+    padding: calc(0.005 * var(--scale-factor));
+    background-color: slategray;
+    border-radius: calc(0.01 * var(--scale-factor));
+    text-align: center;
+    user-select: none;
+    font-size: calc(0.017 * var(--scale-factor));
+    cursor: pointer;
+}
+
+.select_button:hover, .selected_load:hover, .transaction_button:hover, .next_turn_button:hover ,.action_button:hover {
+    background-color: darkslategray;
+}
+
+.select_button:active, .selected_load:active, .transaction_button:active, .next_turn_button:active, .action_button:active {
+    background-color: darkcyan;
+}
+
+.sub_dead {
+    font-size: calc(0.1 * var(--scale-factor));
+    text-align: center;
+    color: white;
+    font-family: 'Comic Sans MS';
+}
+
+.dead {
+    font-size: calc(0.3 * var(--scale-factor));
+    text-align: center;
+    color: red;
+    font-family: 'Comic Sans MS';
+}
+
+.sub_win {
+    font-size: calc(0.1 * var(--scale-factor));
+    text-align: center;
+    color: white;
+    font-family: 'Comic Sans MS';
+}
+
+.win {
+    font-size: calc(0.3 * var(--scale-factor));
+    text-align: center;
+    color: gold;
+    font-family: 'Comic Sans MS';
+}
+
+#message {
+    width: calc(0.60 * var(--scale-factor));
+    text-align: right;
+    font-size: calc(0.03 * var(--scale-factor));
+    font-family: "Consolas";
+}
