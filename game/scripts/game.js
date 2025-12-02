@@ -1,5 +1,5 @@
 import { Card } from "./card.js";
-import { VectoriumCard } from "./VectoriumCard.js";
+import { VectoriumCard } from "./vectoriumCard.js";
 import { EventCard } from "./eventCard.js";
 import { PlanetCard } from "./planetCard.js";
 import { Ship } from "./ship.js";
@@ -1013,3 +1013,4 @@ $(document).ready(function(){
         }
     });
 });
+
