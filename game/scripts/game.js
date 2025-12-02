@@ -7,10 +7,24 @@ import { Deck } from "./deck.js";
 import { Marker } from "./marker.js";
 import { calculateChebyshevDistance, calculateIndexNumberInRangeThatIsAGivenArgumentOfTypeInteger, checkIfEitherDiagonalOrOrthagonal } from "./commonFunctions.js";
 
+var ambientSound = new Audio("./assets/Sounds/ambient.ogg");
+var enemyKilledSound = new Audio("./assets/Sounds/tepyCh.ogg");
+var errorSound = new Audio("./assets/Sounds/error.ogg");
+var ejumpSound = new Audio("./assets/Sounds/liftoff.ogg");
+var transferSound = new Audio("./assets/Sounds/transfer.ogg");
+var deadSound = new Audio("./assets/Sounds/wasted.ogg");
+var fightLostSound = new Audio("./assets/Sounds/aimge.ogg");
+var clickSound = new Audio("./assets/Sounds/click.ogg");
+var fightChosenSound = new Audio("./assets/Sounds/fight.ogg");
+var ejumpChosenSound = new Audio("./assets/Sounds/calculating.ogg");
+var drawSound = new Audio("./assets/Sounds/draw.ogg");
+var policeSound = new Audio("./assets/Sounds/police.ogg");
+var shipDoesntCareSound = new Audio("./assets/Sounds/degent.ogg");
 
 function giveUp(message = "") // you lost, try again
 {
     $("body").html(`<div class="dead">PRZEGRAŁEŚ</div><div class="sub_dead">${message}</div>`);
+    deadSound.play();
 }
 
 function win(message = "ez") // you won, try again
@@ -86,9 +100,15 @@ function outputError(turn = "") // you error, try again
             $("#message").html(`Nie tędy droga<br>${turn}`);
             break;
     }
+
+    errorSound.play()
 }
 
 $(document).ready(function(){
+    ambientSound.loop = true;
+    ambientSound.volume = 0.3;
+    ambientSound.play();
+
     var month = 0; // the current month
     var turn = 1; // the current turn sequence, doesnt have to be int
     var selectedGoodIndex = 0; // i dont remember, but important
@@ -199,11 +219,13 @@ $(document).ready(function(){
             if (vectoriumMarker.value < 0)
             {
                 giveUp("Nie stać cię na ratę");
+                return 0;
             }
             console.log(`kolejny miesiąc! już ${month} za tobą!`);
             if (month > 3)
             {
                 win();
+                return 0;
             }
             eventDeck.setCurrentIndex(-1);
             eventDeck.shuffle(50);
@@ -340,12 +362,14 @@ $(document).ready(function(){
     $("#event").html(`<img src="${eventDeck.getCurrent().getImage()}" class="card_size_large_vertical" />`); // inserting the proper event card there
 
     $("#select_go_left").click(function(){ 
+        clickSound.play();
         selectedGoodIndex = calculateIndexNumberInRangeThatIsAGivenArgumentOfTypeInteger(selectedGoodIndex + 7, 8);
         console.log(selectedGoodIndex);
         $("#selected").text(selectable[selectedGoodIndex].name);
     });
 
     $("#select_go_right").click(function(){ 
+        clickSound.play();
         selectedGoodIndex = calculateIndexNumberInRangeThatIsAGivenArgumentOfTypeInteger(selectedGoodIndex + 1, 8);
         console.log(selectedGoodIndex);
         $("#selected").text(selectable[selectedGoodIndex].name);
@@ -354,6 +378,7 @@ $(document).ready(function(){
     $("#buy").click(function(){ 
         if (turn == 2)
         {
+            clickSound.play();
             switch (selectable[selectedGoodIndex].name)
             {
                 case agriculturalsMarker.name:
@@ -450,6 +475,7 @@ $(document).ready(function(){
         }
         else if (turn == 7)
         {
+            clickSound.play();
             switch (selectable[selectedGoodIndex].name)
             {
                 case engineMarker.name:
@@ -537,6 +563,7 @@ $(document).ready(function(){
     $("#sell").click(function(){
         if (turn == 6)
         {
+            clickSound.play();
             switch (selectable[selectedGoodIndex].name)
             {
                 case agriculturalsMarker.name:
@@ -626,16 +653,19 @@ $(document).ready(function(){
         switch (turn)
         {
             case 2:
+                clickSound.play();
                 turn = 4;
                 $("#message").text(`Poleć na inną planetę`);
                 break;
 
             case 6:
+                clickSound.play();
                 turn = 7;
                 $("#message").text(`Ulepsz swój statek`);
                 break;
 
             case 7:
+                clickSound.play();
                 turn = 2;
                 $("#message").text(`Kup towar`);
                 break;
@@ -662,6 +692,7 @@ $(document).ready(function(){
                     }
                     else
                     {
+                        transferSound.play();
                         console.log(`to planeta ${i}`);
                         planetMarker.value = i;
                         planetMarker.update(0, false);
@@ -703,7 +734,9 @@ $(document).ready(function(){
                         if (vectoriumMarker.value < 1)
                         {
                             giveUp("Nie stać cię na tą podróż");
+                            return 0;
                         }
+                        transferSound.play();
                         console.log(`to planeta ${i}`);
                         planetMarker.value = i;
                         planetMarker.update(0, false);
@@ -741,7 +774,9 @@ $(document).ready(function(){
                         if (vectoriumMarker.value < 1)
                         {
                             giveUp("Nie stać cię na tą podróż");
+                            return 0;
                         }
+                        ejumpSound.play();
                         console.log(`to planeta ${i}`);
                         planetMarker.value = i;
                         planetMarker.update(0, false);
@@ -806,6 +841,7 @@ $(document).ready(function(){
     $("#event_blank_card").click(function(){
         if (turn == 5)
         {
+            drawSound.play();
             drawEventCard();
 
             if (eventDeck.getCurrent().eventType == "pirate")
@@ -842,12 +878,14 @@ $(document).ready(function(){
             console.log(attackedBy.eventNumber); // problems are occuring this is very not good
             if (eventDeck.getCurrent().aggression + month + attackedBy.eventNumber > eventDeck.getCurrent().defensive + defenceMarker.value) // this happens if the pirates are better than you
             {
+                fightLostSound.play();
                 $("#message").html(`Przegrałeś z piratami<br>Walcz dalej albo uciekaj`);
                 turn = "attack_or_ejump_pirates";
                 damageShip();
             }
             else
             {
+                shipDoesntCareSound.play();
                 $("#message").html(`Piraci odbili się od statku, ale nadal cię otaczją<br>Zrób coś`);
             }
 
@@ -859,6 +897,7 @@ $(document).ready(function(){
 
             if (eventDeck.getCurrent().aggression + rocketMarker.value > eventDeck.getCurrent().defensive + attackedBy.eventNumber + month)
             {
+                enemyKilledSound.play();
                 $("#message").html(`Wygrałeś z piratami<br>Sprzedaj towar`);
                 if (attackedBy.eventNumber == 1)
                 {
@@ -877,6 +916,7 @@ $(document).ready(function(){
             }
             else
             {
+                shipDoesntCareSound.play();
                 $("#message").html(`Nie udało ci się zniszczyć piratów<br>Ciągnij kartę, atakują ciebie`);
                 turn = "pirates_attack_you";
             }
@@ -888,12 +928,14 @@ $(document).ready(function(){
             console.log(attackedBy.eventNumber); // problems are occuring this is very not good
             if (eventDeck.getCurrent().aggression * 2 + month + attackedBy.eventNumber > eventDeck.getCurrent().defensive + defenceMarker.value) // this happens if the invaders are better than you
             {
+                fightLostSound.play();
                 $("#message").html(`Przegrałeś z bandytami<br>Walcz dalej albo uciekaj`);
                 turn = "attack_or_ejump_invaders";
                 damageShip();
             }
             else
             {
+                shipDoesntCareSound.play();
                 $("#message").html(`Bandyci odbili się od statku, ale nadal cię otaczją<br>Zrób coś`);
             }
 
@@ -905,17 +947,20 @@ $(document).ready(function(){
 
             if (eventDeck.getCurrent().aggression + rocketMarker.value > eventDeck.getCurrent().defensive * 2 + attackedBy.eventNumber + month)
             {
+                enemyKilledSound.play();
                 $("#message").html(`Wygrałeś z bandytami<br>Sprzedaj towar`);
                 turn = 6;
             }
             else
             {
+                shipDoesntCareSound.play();
                 $("#message").html(`Nie udało ci się pokonać bandytów<br>Ciągnij kartę, atakują ciebie`);
                 turn = "invaders_attack_you";
             }
         }
         else if (turn == "you_get_fined") // probably works
         {
+            policeSound.play();
             drawEventCard();
 
             illegalsMarker.value = 0;
@@ -958,6 +1003,7 @@ $(document).ready(function(){
         }
         else if (turn == "e_jumping")
         {
+            drawSound.play();
             drawEventCard();
 
             if (eventDeck.getCurrent().isEJumpSafe)
@@ -981,11 +1027,13 @@ $(document).ready(function(){
         console.log(turn);
         if (turn == "attack_or_ejump_pirates")
         {
+            fightChosenSound.play();
             turn = "you_attack_pirates";
             $("#message").html(`Teraz to ty atakujesz piratów<br>Ciągnij kartę`);
         }
         else if (turn == "attack_or_ejump_invaders")
         {
+            fightChosenSound.play();
             turn = "you_attack_invaders";
             $("#message").html(`Atakujesz bandytów<br>Ciągnij kartę`);
         }
@@ -999,11 +1047,13 @@ $(document).ready(function(){
     $("#ejump").click(function(){
         if (turn == "attack_or_ejump_pirates")
         {
+            ejumpChosenSound.play();
             $("#message").html(`Uciekasz przed piratami<br>Ciągnij kartę`);
             turn = "e_jumping";
         }
         else if (turn == "attack_or_ejump_invaders")
         {
+            ejumpChosenSound.play();
             $("#message").html(`Uciekasz przed bandytami<br>Ciągnij kartę`);
             turn = "e_jumping";
         }
@@ -1013,4 +1063,3 @@ $(document).ready(function(){
         }
     });
 });
-
