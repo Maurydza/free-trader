@@ -213,7 +213,28 @@ $(document).ready(function(){
         else
         {
             month++;
-            vectoriumMarker.value -= 5 * month;
+            switch (month)
+            {
+                case 1:
+                    vectoriumMarker.value -= 5;
+                    break;
+
+                case 2:
+                    vectoriumMarker.value -= 10;
+                    break;
+
+                case 3:
+                    vectoriumMarker.value -= 10;
+                    break;
+
+                case 4:
+                    vectoriumMarker.value -= 15;
+                    break;
+
+                default:
+                    vectoriumMarker.value -= 69;
+                    break;
+            }
             vectoriumMarker.update(-1, true);
             $("#message").text(`Kolejny miesiąc! Pobrano należne opłaty za kredyt`);
             if (vectoriumMarker.value < 0)
@@ -1063,3 +1084,4 @@ $(document).ready(function(){
         }
     });
 });
+
